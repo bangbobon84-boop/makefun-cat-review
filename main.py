@@ -15,6 +15,8 @@ OUT = "/output/entry.txt"
 
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    if not 1 <= len(LINE) <= 120:
+        raise SystemExit("entry line must be 1-120 characters, got %d" % len(LINE))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
     print("wrote", OUT, "chars:", len(LINE))
